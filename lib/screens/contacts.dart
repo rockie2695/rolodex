@@ -36,17 +36,25 @@ class _ContactListView extends StatelessWidget {
 
           return CustomScrollView(
             slivers: [
-              CupertinoSliverNavigationBar(
+              CupertinoSliverNavigationBar.search(
                 largeTitle: Text(contactList.title),
                 automaticallyImplyLeading: automaticallyImplyLeading,
-              ),
-              SliverFillRemaining(
-                child: Center(
-                  child: Text(
-                    '${contactList.contacts.length} contacts in ${contactList.label}',
-                  ),
+                searchField: const CupertinoSearchTextField(
+                  suffixIcon: Icon(CupertinoIcons.mic_fill),
+                  suffixMode: OverlayVisibilityMode.always,
                 ),
               ),
+              // CupertinoSliverNavigationBar(
+              //   largeTitle: Text(contactList.title),
+              //   automaticallyImplyLeading: automaticallyImplyLeading,
+              // ),
+              // SliverFillRemaining(
+              //   child: Center(
+              //     child: Text(
+              //       '${contactList.contacts.length} contacts in ${contactList.label}',
+              //     ),
+              //   ),
+              // ),
               SliverList.list(
                 children: [
                   const SizedBox(height: 20),
